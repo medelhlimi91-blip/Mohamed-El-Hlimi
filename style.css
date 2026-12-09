@@ -25,8 +25,8 @@ img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 h1, h2, h3, h4 { margin: 0; line-height: 1.45; }
 p { margin: 0; }
-.container { width: min(1140px, 92%); margin-inline: auto; }
-.narrow { width: min(900px, 92%); }
+.container { width: min(1320px, 90%); margin-inline: auto; }
+.narrow { width: min(1320px, 90%); }
 .center { text-align: center; }
 
 /* ---------- pattern (8-point star, zellige-inspired) ---------- */
@@ -216,7 +216,7 @@ p { margin: 0; }
 /* contact */
 .contact { background: linear-gradient(160deg, var(--navy-2), var(--navy-3)); color: #fff; overflow: hidden; }
 .contact h2 { font-family: var(--serif); font-size: clamp(32px, 4.5vw, 46px); margin: 14px 0 12px; }
-.contact .lead { margin-inline: auto; }
+.contact .lead { margin-inline: auto; max-width: 720px; }
 .mail {
   display: inline-flex; align-items: center; gap: 12px; margin-top: 32px; padding: 16px 30px; border-radius: 999px;
   background: var(--gold); color: var(--navy-3); font-weight: 800; font-size: 19px; transition: transform .2s, background .2s;
@@ -468,4 +468,36 @@ p { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .book3d-wrap.pos-0, .sheen, .sparkles i, .stage-glow { animation: none !important; }
+}
+
+/* ---------- large screens: scale the whole design up so it fills the width ---------- */
+@media (min-width: 1700px) { html { zoom: 1.12; } }
+@media (min-width: 1900px) { html { zoom: 1.2; } }
+@media (min-width: 2200px) { html { zoom: 1.35; } }
+@media (min-width: 2500px) { html { zoom: 1.5; } }
+@media (min-width: 3200px) { html { zoom: 1.9; } }
+
+/* ---------- tablets ---------- */
+@media (min-width: 601px) and (max-width: 860px) {
+  .facts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  .facts li:nth-last-child(2) { border-bottom: 0; }
+  .cards-2 { grid-template-columns: 1fr 1fr; }
+  .container, .narrow { width: 92%; }
+}
+@media (max-width: 600px) {
+  .container, .narrow { width: 90%; }
+}
+
+/* timeline entries as full-width cards so wide screens feel filled */
+.timeline li .t-body { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; margin-top: -10px; transition: box-shadow .25s, transform .25s; }
+.timeline li .t-body:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.section.alt .timeline li .t-body { border-color: transparent; }
+#talks .timeline li .t-body { background: var(--bg-alt); border-color: transparent; }
+.timeline li.featured .t-body { border-inline-start: 4px solid var(--gold); }
+@media (min-width: 1001px) {
+  .about-grid { grid-template-columns: 1.7fr 1fr; gap: 60px; }
+}
+@media (max-width: 600px) {
+  .about-text, .card p, .timeline .inst { text-align: start; }
+  .timeline li .t-body { margin-top: 6px; padding: 14px 16px; }
 }

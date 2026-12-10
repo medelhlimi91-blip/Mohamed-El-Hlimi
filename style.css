@@ -678,3 +678,42 @@ p { margin: 0; }
   html.paged .photo-arch::before { inset: -9px; }
   html.paged .hero.is-active .photo-arch img { animation: pop .9s cubic-bezier(.2,.8,.2,1) both; }
 }
+
+/* ---------- fix: mobile menu (backdrop-filter on .nav trapped the fixed menu) ---------- */
+.nav.scrolled { backdrop-filter: none; -webkit-backdrop-filter: none; background: transparent; }
+.nav::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s;
+  background: rgba(12, 26, 51, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 6px 24px rgba(0,0,0,.18);
+}
+.nav.scrolled::before { opacity: 1; }
+@media (max-width: 860px) {
+  .menu {
+    position: fixed; inset: 0; width: 100%; height: 100vh; height: 100dvh; left: auto; right: 0;
+    background: radial-gradient(600px 400px at 80% 0%, #22406b, transparent 70%), var(--navy-3);
+    display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 4px;
+    padding: 90px 9% 40px; transform: translateX(105%); visibility: hidden;
+    transition: transform .45s cubic-bezier(.2,.8,.2,1), visibility 0s linear .45s; box-shadow: none; z-index: 1;
+  }
+  .nav.open .menu { transform: none; visibility: visible; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+  .menu a {
+    color: #fff; font-size: 20px; font-weight: 700; padding: 14px 6px; border-radius: 0;
+    border-bottom: 1px solid rgba(216,195,160,.14); background: none !important;
+    opacity: 0; transform: translateX(20px); transition: opacity .35s, transform .35s, color .2s;
+  }
+  .menu a:hover, .menu a.active { color: var(--gold-2); }
+  .nav.open .menu a { opacity: 1; transform: none; }
+  .nav.open .menu a:nth-child(2) { transition-delay: .05s; } .nav.open .menu a:nth-child(3) { transition-delay: .1s; }
+  .nav.open .menu a:nth-child(4) { transition-delay: .15s; } .nav.open .menu a:nth-child(5) { transition-delay: .2s; }
+  .nav.open .menu a:nth-child(6) { transition-delay: .25s; } .nav.open .menu a:nth-child(7) { transition-delay: .3s; }
+  .nav.open .menu a:nth-child(8) { transition-delay: .35s; }
+  .menu a.menu-cta { margin: 22px 0 0; text-align: center; border: 0; border-radius: 999px; background: var(--gold) !important; color: var(--navy-3); }
+  .menu-btn, .brand { position: relative; z-index: 2; }
+  html.menu-open, html.menu-open body { overflow: hidden; }
+  html.menu-open .page-dots { display: none !important; }
+}
+
+/* ---------- page dots on the right edge ---------- */
+@media (max-width: 760px) {
+  html.paged .page-dots { left: auto; right: 4px; }
+}

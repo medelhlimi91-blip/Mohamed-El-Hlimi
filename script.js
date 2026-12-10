@@ -11,9 +11,10 @@
   btn.addEventListener('click', function () {
     var open = nav.classList.toggle('open');
     btn.setAttribute('aria-expanded', open);
+    document.documentElement.classList.toggle('menu-open', open);
   });
   document.querySelectorAll('.menu a').forEach(function (a) {
-    a.addEventListener('click', function () { nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); });
+    a.addEventListener('click', function () { nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); document.documentElement.classList.remove('menu-open'); });
   });
 
   // reveal on scroll

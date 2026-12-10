@@ -501,3 +501,152 @@ p { margin: 0; }
   .about-text, .card p, .timeline .inst { text-align: start; }
   .timeline li .t-body { margin-top: 6px; padding: 14px 16px; }
 }
+
+/* expertise: 3 panels, first one tall on the right */
+.split-3 { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; }
+.split-3 > .panel:first-child { grid-row: span 2; }
+.swipe-hint, .page-dots { display: none; }
+@media (max-width: 860px) { .split-3 > .panel:first-child { grid-row: auto; } }
+
+/* =========================================================
+   PHONES: one full-screen page per swipe + page transitions
+   ========================================================= */
+@media (max-width: 760px) {
+  html.paged { scroll-snap-type: y mandatory; scroll-padding-top: 0; scroll-behavior: auto; }
+  html.paged main > section, html.paged .footer {
+    scroll-snap-align: start; scroll-snap-stop: always;
+  }
+  html.paged main > section {
+    min-height: 100vh; min-height: 100svh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 76px 0 34px; overflow: hidden;
+  }
+  html.paged .footer { scroll-snap-align: end; }
+  html.paged .section-head { margin-bottom: 22px; }
+  html.paged .section-head h2 { font-size: 30px; }
+
+  /* hero fits one screen */
+  html.paged .hero { padding: 72px 0 24px; }
+  html.paged .hero-inner { gap: 14px; }
+  html.paged .photo-ring { width: min(150px, 40vw); }
+  html.paged .photo-ring::before { inset: -12px; }
+  html.paged .eyebrow { margin-bottom: 4px; font-size: 14px; }
+  html.paged .hero h1 { font-size: 36px; }
+  html.paged .latin-name { margin: 0 0 10px; font-size: 12px; }
+  html.paged .hero .lead { font-size: 15px; line-height: 1.75; }
+  html.paged .hero-actions { margin-top: 16px; }
+  html.paged .hero-actions .btn { padding: 10px 22px; font-size: 15px; }
+  html.paged .stats { grid-template-columns: repeat(4, 1fr); margin-top: 22px; }
+  html.paged .stats li { padding: 12px 4px; border-top: 0 !important; }
+  html.paged .stats li + li { border-inline-start: 1px solid rgba(216,195,160,.2) !important; }
+  html.paged .stats strong { font-size: 24px; }
+  html.paged .stats span { font-size: 11.5px; line-height: 1.4; display: block; }
+
+  /* about */
+  html.paged .about-text { font-size: 15.5px; line-height: 1.85; }
+  html.paged .about-grid { gap: 18px; }
+  html.paged .facts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; padding: 12px 16px; }
+  html.paged .facts li { padding: 7px 0; }
+  html.paged .facts li:nth-last-child(2) { border-bottom: 0; }
+  html.paged .facts b { font-size: 14px; }
+
+  /* books */
+  html.paged .books-sec { padding-bottom: 34px; }
+  html.paged .books-sec .stage { height: 300px; }
+  html.paged .bi-title { font-size: 26px; margin: 2px 0; }
+  html.paged .bi-sub { font-size: 16px; }
+  html.paged .bi-pub { margin-top: 6px; font-size: 14px; }
+  html.paged .bi-actions { margin-top: 14px; gap: 12px 18px; }
+  html.paged .bi-hint { display: none; }
+  html.paged .bi-count b { font-size: 26px; }
+
+  /* side-swipe rows */
+  html.paged .swipe-row {
+    display: flex !important; grid-template-columns: none; gap: 14px;
+    overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin-inline: -5vw; padding: 6px 5vw 14px; scroll-padding-inline: 5vw; scrollbar-width: none;
+  }
+  html.paged .swipe-row::-webkit-scrollbar { display: none; }
+  html.paged .swipe-row > * { flex: 0 0 80%; scroll-snap-align: center; }
+  html.paged .swipe-hint {
+    display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 4px;
+    font-size: 12.5px; color: var(--muted);
+  }
+  html.paged .dark .swipe-hint, html.paged .books-sec .swipe-hint { color: rgba(255,255,255,.5); }
+  html.paged .swipe-hint::after { content: "←"; animation: nudge 1.6s ease-in-out infinite; }
+  @keyframes nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(-6px); } }
+
+  /* timeline as swipe cards */
+  html.paged .timeline::before { display: none; }
+  html.paged .timeline li { display: flex; flex-direction: column; gap: 8px; padding: 0; }
+  html.paged .timeline li::before { display: none; }
+  html.paged .timeline li .t-date {
+    align-self: flex-start; background: var(--navy); color: var(--gold-2); font-size: 13px;
+    padding: 3px 14px; border-radius: 999px;
+  }
+  html.paged .timeline li .t-body { margin: 0; flex: 1; padding: 16px 18px; box-shadow: 0 8px 22px -14px rgba(20,40,74,.35); }
+  html.paged .timeline li.featured .t-body { margin: 0; }
+
+  /* cards, articles, workshops, panels */
+  html.paged .card { padding: 20px; }
+  html.paged .card p { font-size: 15px; }
+  html.paged .articles li { padding: 18px 18px 18px 18px; padding-inline-start: 50px; align-content: start; }
+  html.paged .articles li.hide { display: none; }
+  html.paged .sub-row { margin-bottom: 10px; }
+  html.paged .sub { font-size: 18px; margin-bottom: 12px; }
+  html.paged .workshops { margin-top: 18px; padding: 18px 18px 8px; }
+  html.paged .workshops .muted { font-size: 13.5px; }
+  html.paged .ws-list { margin-top: 12px; }
+  html.paged .ws-list > li { flex-basis: 70%; }
+  html.paged #activities .cards-2 > .card { flex-basis: 78%; }
+  html.paged #activities .card p { margin-top: 8px; font-size: 14.5px; line-height: 1.75; }
+  html.paged .panel { padding: 20px; }
+  html.paged .split-3 > .panel { flex-basis: 86%; }
+  html.paged .ticks li { padding-block: 7px; font-size: 15px; }
+  html.paged .media li span { font-size: 14px; }
+
+  /* page dots */
+  html.paged .page-dots {
+    display: flex; flex-direction: column; gap: 9px; position: fixed; left: 10px; top: 50%; transform: translateY(-50%); z-index: 40;
+  }
+  .page-dots button {
+    width: 7px; height: 7px; padding: 0; border: 0; border-radius: 999px; background: rgba(140,150,170,.45);
+    transition: height .35s ease, background .35s ease; cursor: pointer;
+  }
+  .page-dots button.on { height: 22px; background: var(--gold); }
+
+  /* ---- page transition: content of each page flows in when it snaps into view ---- */
+  html.paged .reveal { opacity: 0; transform: translateY(34px) scale(.97); filter: blur(4px);
+    transition: opacity .7s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1), filter .7s ease;
+    transition-delay: calc(var(--i, 0) * 90ms); }
+  html.paged section.is-active .reveal { opacity: 1; transform: none; filter: none; }
+  html.paged main > section::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; z-index: 2;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold-2), var(--gold), transparent);
+    transform: scaleX(0); transition: transform 1s cubic-bezier(.2,.8,.2,1) .15s;
+  }
+  html.paged main > section.is-active::before { transform: scaleX(1); }
+  html.paged main > section > .container, html.paged main > section > .narrow { transition: transform .9s cubic-bezier(.2,.8,.2,1); }
+  html.paged .hero.is-active .photo-ring img { animation: pop .9s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes pop { from { transform: scale(.85) rotate(-4deg); opacity: 0; } to { transform: none; opacity: 1; } }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  html.paged .reveal { opacity: 1; transform: none; filter: none; transition: none; }
+  html.paged { scroll-behavior: auto; }
+}
+
+.page-dots.on-dark button { background: rgba(255,255,255,.35); }
+.page-dots.on-dark button.on { background: var(--gold); }
+@media (max-width: 760px) {
+  html.paged .page-dots { left: 4px; gap: 7px; }
+  html.paged .page-dots button { width: 5px; height: 5px; }
+  html.paged .page-dots button.on { height: 18px; }
+  html.paged .section-head h2 { font-size: 27px; }
+  html.paged .books-sec .stage { height: 280px; }
+  html.paged .workshops { scroll-snap-align: start; scroll-snap-stop: always; scroll-margin-top: 74px; }
+  html.paged #expertise .ticks li { padding-block: 5px; font-size: 14.5px; line-height: 1.65; }
+  html.paged #expertise .ticks li::before { top: 9px; }
+  html.paged #expertise .panel { padding: 16px 18px; }
+  html.paged #activities .card { padding: 16px 18px; }
+  html.paged #activities .card p { font-size: 14px; line-height: 1.7; }
+}

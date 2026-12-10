@@ -183,6 +183,40 @@
     render(true);
   }
 
+
+  // ---------- phones: paged (one screen per swipe) mode ----------
+  var mq = window.matchMedia('(max-width: 760px)');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main > section'));
+  var dotsWrap = document.createElement('nav');
+  dotsWrap.className = 'page-dots'; dotsWrap.setAttribute('aria-label', 'الصفحات');
+  sections.forEach(function (sec, i) {
+    var d = document.createElement('button');
+    d.setAttribute('aria-label', 'الصفحة ' + (i + 1));
+    d.addEventListener('click', function () { sec.scrollIntoView({ behavior: 'smooth' }); });
+    dotsWrap.appendChild(d);
+    sec.querySelectorAll('.reveal').forEach(function (el, k) { el.style.setProperty('--i', Math.min(k, 8)); });
+  });
+  document.body.appendChild(dotsWrap);
+  var pdots = dotsWrap.querySelectorAll('button');
+  function setPaged() { document.documentElement.classList.toggle('paged', mq.matches); }
+  setPaged();
+  if (mq.addEventListener) mq.addEventListener('change', setPaged); else mq.addListener(setPaged);
+  if ('IntersectionObserver' in window) {
+    var po = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        sections.forEach(function (s) { s.classList.toggle('is-active', s === e.target); });
+        var idx = sections.indexOf(e.target);
+        pdots.forEach(function (d, i) { d.classList.toggle('on', i === idx); });
+        // dark sections: lighter dots
+        dotsWrap.classList.toggle('on-dark', /hero|books-sec|dark|contact/.test(e.target.className));
+      });
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    sections.forEach(function (s) { po.observe(s); });
+  } else {
+    sections.forEach(function (s) { s.classList.add('is-active'); });
+  }
+
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
 })();
